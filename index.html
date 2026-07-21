@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LAB Mundos Materiales — Paul Sende</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#111115;
+  --paper:#f3eeeb;
+  --paper-2:#ebe3df;
+  --blue:#303cff;
+  --pink:#ef9fbe;
+  --white:#fffdfa;
+  --line:rgba(17,17,21,.15);
+  --muted:#62616a;
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--paper);
+  font-family:"IBM Plex Sans",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3,.display{
+  font-family:"Space Grotesk",sans-serif;
+  letter-spacing:-.035em;
+}
+.wrap{
+  width:min(calc(100% - 48px),var(--max));
+  margin-inline:auto;
+}
+.eyebrow{
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.topbar{
+  background:var(--ink);
+  color:var(--white);
+  padding:16px 0;
+}
+.topbar .wrap{
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  align-items:center;
+}
+.hero{
+  padding:44px 0 36px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(420px,.95fr);
+  gap:34px;
+  align-items:center;
+}
+.kicker{
+  color:var(--blue);
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(3.4rem,7vw,6.8rem);
+  line-height:.88;
+  max-width:7.5ch;
+  margin-bottom:18px;
+}
+.hero h1 span{display:block}
+.hero h2{
+  font-size:clamp(1.35rem,2.6vw,2.25rem);
+  line-height:1.02;
+  max-width:18ch;
+  margin-bottom:20px;
+}
+.hero-copy{
+  font-size:1.05rem;
+  line-height:1.55;
+  max-width:48ch;
+}
+.pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:20px 0 22px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid var(--ink);
+  border-radius:999px;
+  padding:8px 13px;
+  font-size:.74rem;
+  font-weight:600;
+  text-transform:uppercase;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;background:var(--blue)
+}
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  min-height:62px;
+  padding:0 34px;
+  border-radius:999px;
+  text-decoration:none;
+  border:1.5px solid var(--blue);
+  background:var(--blue);
+  color:var(--white);
+  font-weight:600;
+  font-size:1.08rem;
+  transition:transform .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.btn:hover{
+  transform:translateY(-2px);
+  background:#2532df;
+  border-color:#2532df;
+}
+.btn.secondary{
+  min-height:52px;
+  padding:0 24px;
+  background:transparent;
+  color:var(--ink);
+  border-color:var(--ink);
+  font-size:.96rem;
+}
+.btn.secondary:hover{
+  background:var(--ink);
+  color:var(--white);
+  border-color:var(--ink);
+}
+.hero-art{
+  position:relative;
+  min-height:560px;
+  display:flex;
+  align-items:stretch;
+}
+.hero-image{
+  width:100%;
+  height:100%;
+  min-height:560px;
+  object-fit:cover;
+  object-position:center;
+  border-radius:22px;
+}
+.art-label{
+  position:absolute;
+  top:18px;
+  right:18px;
+  z-index:3;
+  text-align:right;
+  font-size:.7rem;
+  line-height:1.35;
+  background:rgba(243,238,235,.84);
+  backdrop-filter:blur(8px);
+  padding:8px 10px;
+  border-radius:10px;
+}
+
+
+.shape-deco{
+  position:absolute;
+  z-index:0;
+  pointer-events:none;
+  color:rgba(17,17,21,.15);
+  will-change:transform;
+  transform:translate3d(0,0,0) rotate(var(--shape-rotate, 0deg));
+  backface-visibility:hidden;
+  contain:paint;
+}
+.shape-deco svg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.shape-deco svg *{
+  vector-effect:non-scaling-stroke;
+}
+.shape-a{width:175px;height:175px;left:-34px;top:54px;--shape-rotate:0deg;--parallax-speed:.08}
+.shape-b{width:175px;height:175px;right:24px;bottom:70px;--shape-rotate:90deg;--parallax-speed:.08}
+.shape-c{width:175px;height:175px;left:4%;top:18px;--shape-rotate:180deg;--parallax-speed:.07}
+.shape-d{width:175px;height:175px;right:-112px;top:18%;--shape-rotate:270deg;--parallax-speed:.07}
+.shape-e{width:175px;height:175px;left:-72px;bottom:-30px;--shape-rotate:90deg;--parallax-speed:.06}
+.hero,.about,#propuesta,main > section{
+  position:relative;
+  overflow:visible;
+  isolation:isolate;
+}
+.hero .wrap,
+.about .wrap,
+#propuesta .wrap,
+main > section > .wrap{
+  position:relative;
+  z-index:2;
+}
+@media(max-width:900px){
+  .shape-a{width:175px;height:175px;left:-78px;top:18px}
+  .shape-b{width:175px;height:175px;right:-28px;bottom:24px}
+  .shape-c{width:175px;height:175px;left:-70px;top:8px}
+  .shape-d{width:175px;height:175px;right:-112px;top:20%}
+  .shape-e{width:175px;height:175px;left:-84px;bottom:-34px}
+}
+
+section{padding:52px 0}
+.section-label{
+  color:var(--blue);
+  margin-bottom:18px;
+}
+.about{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:var(--paper-2);
+  padding-top:58px;
+  padding-bottom:58px;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:minmax(300px, .62fr) minmax(0, 1fr);
+  gap:clamp(34px, 6vw, 78px);
+  align-items:start;
+}
+.about-photo{
+  width:100%;
+  aspect-ratio:4/5;
+  border-radius:20px;
+  overflow:hidden;
+  background:var(--paper);
+}
+.about-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 48%;
+}
+.about-copy{
+  max-width:680px;
+  padding-top:4px;
+  font-size:1.02rem;
+  line-height:1.66;
+}
+.about-copy .section-label{
+  margin-bottom:18px;
+}
+.about-copy h2{
+  font-size:clamp(2.2rem,4vw,3.4rem);
+  line-height:1;
+  margin-bottom:20px;
+}
+.about-copy p:last-child{margin-bottom:0}
+
+.manifesto-card{
+  background:var(--ink);
+  color:var(--white);
+  border-radius:24px;
+  padding:38px;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:38px;
+  align-items:start;
+}
+.manifesto-card h2{
+  font-size:clamp(2rem,4vw,3.3rem);
+  line-height:1.02;
+  max-width:10ch;
+}
+.manifesto-card h2 strong{color:var(--pink)}
+.manifesto-copy{
+  line-height:1.65;
+  color:#d8d6df;
+  max-width:62ch;
+}
+.manifesto-final{
+  margin-top:26px;
+  color:var(--pink);
+  font-weight:600;
+}
+
+
+.compact-section{
+  padding-top:40px;
+  padding-bottom:40px;
+}
+.compact-section + .compact-section{
+  padding-top:30px;
+}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:24px;
+  margin-bottom:20px;
+}
+.section-head h2{
+  font-size:clamp(2rem,4vw,3rem);
+  margin-bottom:0;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  position:relative;
+  z-index:2;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:22px;
+  min-height:195px;
+  background:var(--paper);
+}
+.icon{
+  width:46px;height:46px;border-radius:12px;background:var(--pink);
+  display:grid;place-items:center;margin-bottom:18px;font-size:1.3rem;
+}
+.card h3{
+  font-size:1.12rem;
+  line-height:1.15;
+  margin-bottom:14px;
+}
+.card p{
+  color:#424149;
+  line-height:1.55;
+  margin-bottom:0;
+}
+
+.schedule{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.slot{
+  border-radius:10px;
+  padding:20px;
+  min-height:116px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.slot.blue{background:var(--blue);color:white}
+.slot.ink{background:var(--ink);color:white}
+.slot.pink{background:var(--pink)}
+.slot strong{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:1.3rem;
+}
+.slot small{
+  align-self:flex-end;
+  border:1px solid currentColor;
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:.68rem;
+}
+
+.info-panel{
+  position:relative;
+  z-index:2;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  overflow:hidden;
+}
+.info-col{
+  padding:24px;
+}
+.info-col + .info-col{border-left:1px solid var(--line)}
+.info-col h3{
+  color:var(--blue);
+  font-size:.85rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.annual-show{
+  margin:8px 0 18px;
+  padding:18px 0 2px;
+  border-top:1px solid var(--line);
+}
+.annual-show .eyebrow{
+  color:var(--blue);
+  margin-bottom:8px;
+}
+.annual-show p{
+  margin:0;
+  line-height:1.55;
+}
+.commit-line{
+  display:grid;
+  grid-template-columns:40px 1fr;
+  gap:10px;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+}
+.commit-line:first-of-type{border-top:0}
+.commit-line b{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:1.4rem;
+}
+.price{
+  font-family:"Space Grotesk",sans-serif;
+  font-size:2.5rem;
+  font-weight:700;
+  margin:12px 0 5px;
+}
+.price span{font-size:1rem;font-family:"IBM Plex Sans",sans-serif;font-weight:500}
+.info-col ul{
+  padding-left:18px;
+  line-height:1.55;
+}
+.postulacion-section{
+  padding-top:58px;
+  padding-bottom:58px;
+}
+.footer{
+  background:var(--ink);
+  color:var(--white);
+  padding:28px 0;
+}
+.footer .wrap{
+  display:flex;
+  justify-content:space-between;
+  gap:30px;
+  align-items:flex-end;
+}
+.footer p{margin:0;color:#d2d0d8;font-size:.88rem}
+.footer a{
+  color:inherit;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.35);
+}
+.footer a:hover{
+  border-bottom-color:currentColor;
+}
+
+@media(max-width:900px){
+  .hero-grid,.manifesto-card,.about-grid{grid-template-columns:1fr}
+  .hero-art{min-height:420px}
+  .hero-image{min-height:420px}
+  .hero-grid{gap:20px}
+  .hero-art{order:-1}
+  .about-photo{
+    aspect-ratio:16/10;
+    max-height:560px;
+  }
+  .cards,.schedule,.info-panel{grid-template-columns:1fr}
+  .info-col + .info-col{border-left:0;border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .wrap{width:min(calc(100% - 28px),var(--max))}
+
+  .actions{
+    display:grid;
+    grid-template-columns:1fr;
+  }
+  .actions .btn{
+    width:100%;
+  }
+  section{padding:42px 0}
+
+  .topbar .wrap{align-items:flex-start}
+  .topbar .right{text-align:right}
+  .hero{padding-top:34px}
+  .hero h1{font-size:3.4rem}
+  .hero h2{font-size:1.45rem}
+  .hero-art{min-height:340px}
+  .hero-image{min-height:340px}
+  .loop-set{height:290px}
+  .loop{width:105px;height:175px;border-width:24px}
+  section{padding:54px 0}
+  .manifesto-card{padding:30px 24px}
+  .compact-section{
+  padding-top:40px;
+  padding-bottom:40px;
+}
+.compact-section + .compact-section{
+  padding-top:30px;
+}
+.section-head{display:block}
+  .footer .wrap{display:block}
+  .footer p + p{margin-top:16px}
+}
+
+
+/* Mobile-first redesign */
+.mobile-cta,
+.mobile-end-cta{
+  display:none;
+}
+
+@media(max-width:600px){
+  html{
+    scroll-padding-top:18px;
+  }
+  body{
+    padding-bottom:78px;
+  }
+  .wrap{
+    width:calc(100% - 32px);
+  }
+
+  /* Compact header */
+  .topbar{
+    padding:11px 0;
+  }
+  .topbar .wrap{
+    display:block;
+  }
+  .topbar .eyebrow{
+    font-size:.62rem;
+    letter-spacing:.1em;
+    line-height:1.25;
+  }
+  .topbar .right{
+    display:none;
+  }
+
+  /* Mobile hero designed as its own composition */
+  .hero{
+    padding:24px 0 34px;
+    min-height:auto;
+  }
+  .hero-grid{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .hero-grid > div:first-child{
+    order:1;
+  }
+  .hero-art{
+    order:2;
+    min-height:0;
+    height:44vh;
+    max-height:430px;
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .hero-image{
+    min-height:0;
+    height:100%;
+    border-radius:16px;
+    object-position:center;
+  }
+  .kicker{
+    margin-bottom:12px;
+    font-size:.68rem;
+  }
+  .hero h1{
+    font-size:clamp(3.35rem,17vw,4.9rem);
+    line-height:.82;
+    max-width:none;
+    margin-bottom:16px;
+  }
+  .hero h2{
+    font-size:1.34rem;
+    line-height:1.04;
+    max-width:16ch;
+    margin-bottom:14px;
+  }
+  .hero-copy{
+    font-size:1.04rem;
+    line-height:1.48;
+    max-width:31ch;
+    margin-bottom:0;
+  }
+  .pills{
+    gap:7px;
+    margin:17px 0 18px;
+  }
+  .pill{
+    padding:7px 10px;
+    font-size:.64rem;
+  }
+  .actions{
+    display:block;
+  }
+  .actions .btn{
+    width:100%;
+    min-height:56px;
+    padding:0 20px;
+    font-size:1rem;
+  }
+  .actions .btn.secondary{
+    display:none;
+  }
+
+  /* Remove decorative noise */
+  .shape-deco{
+    display:none;
+  }
+
+  /* More efficient section rhythm */
+  section,
+  .compact-section,
+  .compact-section + .compact-section,
+  .postulacion-section,
+  .about{
+    padding:34px 0;
+  }
+  #propuesta{
+    padding-top:16px;
+  }
+  .section-label{
+    margin-bottom:10px;
+  }
+  .section-head{
+    margin-bottom:15px;
+  }
+  .section-head h2{
+    font-size:2rem;
+    line-height:.98;
+    max-width:12ch;
+  }
+
+  /* Manifesto */
+  .manifesto-card{
+    display:block;
+    border-radius:18px;
+    padding:25px 20px;
+  }
+  .manifesto-card h2{
+    font-size:2rem;
+    line-height:.98;
+    max-width:12ch;
+    margin-bottom:24px;
+  }
+  .manifesto-copy{
+    font-size:1rem;
+    line-height:1.52;
+  }
+  .manifesto-copy p{
+    margin-bottom:16px;
+  }
+  .manifesto-final{
+    margin-top:22px;
+    padding-top:19px;
+    border-top:1px solid rgba(255,255,255,.18);
+  }
+
+  /* Cards */
+  .cards{
+    display:block;
+  }
+  .card{
+    min-height:0;
+    padding:19px;
+    border-radius:15px;
+  }
+  .card + .card{
+    margin-top:10px;
+  }
+  .icon{
+    width:39px;
+    height:39px;
+    border-radius:10px;
+    margin-bottom:13px;
+    font-size:1.1rem;
+  }
+  .card h3{
+    margin-bottom:9px;
+  }
+  .card p{
+    font-size:.96rem;
+    line-height:1.48;
+  }
+
+  /* Schedule as clear stacked modules */
+  .schedule{
+    display:block;
+  }
+  .slot{
+    min-height:108px;
+    padding:18px;
+    border-radius:13px;
+  }
+  .slot + .slot{
+    margin-top:9px;
+  }
+  .slot strong{
+    font-size:1.4rem;
+  }
+
+  /* Practical information */
+  .info-panel{
+    display:block;
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .info-col{
+    padding:22px 19px;
+  }
+  .info-col + .info-col{
+    border-top:1px solid var(--line);
+  }
+  .info-col h3{
+    margin-bottom:17px;
+  }
+  .commit-line{
+    grid-template-columns:48px 1fr;
+    padding:14px 0;
+  }
+  .price{
+    font-size:2.35rem;
+    margin-top:3px;
+  }
+  .info-col ul{
+    margin-bottom:0;
+  }
+  .info-col .btn{
+    width:100%;
+    min-height:54px;
+    padding:0 16px;
+    margin-top:7px;
+    font-size:.96rem;
+  }
+
+  /* About becomes more visual */
+  .about-grid{
+    display:flex;
+    flex-direction:column;
+    gap:23px;
+  }
+  .about-photo{
+    order:1;
+    width:calc(100% + 32px);
+    margin-left:-16px;
+    aspect-ratio:4/5;
+    max-height:none;
+    border-radius:0;
+  }
+  .about-copy{
+    order:2;
+    padding-top:0;
+    font-size:1rem;
+    line-height:1.55;
+  }
+  .about-copy h2{
+    font-size:2.65rem;
+    margin-bottom:15px;
+  }
+  .about-copy p{
+    margin-bottom:15px;
+  }
+  .mobile-end-cta{
+    display:flex;
+    width:100%;
+    min-height:56px;
+    margin-top:24px;
+  }
+
+  /* Footer */
+  .footer{
+    padding:25px 0 30px;
+  }
+  .footer .wrap{
+    display:block;
+  }
+  .footer p{
+    font-size:.82rem;
+  }
+  .footer p + p{
+    margin-top:8px;
+  }
+  .footer .wrap > div + div{
+    margin-top:20px;
+  }
+
+  /* Persistent mobile action */
+  .mobile-cta{
+    position:fixed;
+    z-index:50;
+    left:10px;
+    right:10px;
+    bottom:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:56px;
+    padding:0 18px;
+    border-radius:999px;
+    background:var(--blue);
+    color:var(--white);
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:0 10px 30px rgba(17,17,21,.25);
+  }
+}
+
+@media(max-width:370px){
+  .hero h1{
+    font-size:3.2rem;
+  }
+  .pill{
+    font-size:.59rem;
+  }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap">
+<div class="eyebrow">LAB MUNDOS MATERIALES X PAUL SENDE</div>
+<div class="eyebrow right">LABORATORIO DE ARTE Y DISEÑO · 2026</div>
+</div>
+</header>
+<main>
+<section class="hero">
+<div aria-hidden="true" class="shape-deco shape-a">
+<svg aria-hidden="true" focusable="false" id="Layer_1" version="1.1" viewbox="0 0 175.76 175.76" xmlns="http://www.w3.org/2000/svg">
+<!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+<path d="M65.94,175.26h109.32C175.26,78.74,97.02.5.5.5v109.32c36.14,0,65.44,29.3,65.44,65.44Z" fill="none" stroke="#000" stroke-miterlimit="10"></path>
+</svg>
+</div>
+<div aria-hidden="true" class="shape-deco shape-b">
+<svg aria-hidden="true" focusable="false" id="Layer_1" version="1.1" viewbox="0 0 175.76 175.76" xmlns="http://www.w3.org/2000/svg">
+<!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+<path d="M65.94,175.26h109.32C175.26,78.74,97.02.5.5.5v109.32c36.14,0,65.44,29.3,65.44,65.44Z" fill="none" stroke="#000" stroke-miterlimit="10"></path>
+</svg>
+</div>
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow kicker">Programa anual · Cupos limitados</div>
+<h1><span>LAB</span><span>MUNDOS</span><span>MATERIALES</span></h1>
+<h2>Laboratorio de desarrollo de proyectos de arte y diseño</h2>
+<p class="hero-copy">Un laboratorio anual para acompañarte a materializar tu propio proyecto — desde el pensar hasta el hacer.</p>
+<div class="pills">
+<span class="pill"><span class="dot"></span>Cupos disponibles</span>
+<span class="pill"><span class="dot"></span>Clínica / mentoría</span>
+<span class="pill"><span class="dot"></span>Una vez por semana</span>
+</div>
+<div class="actions">
+<a class="btn" href="#postulacion">Quiero postularme →</a>
+<a class="btn secondary" href="#propuesta">Ver la propuesta</a>
+</div>
+</div>
+<div class="hero-art">
+<img alt="Escultura modular de Paul Sende en negro, azul, rosa y blanco" class="hero-image" src="assets/pulpito_1.jpg"/>
+</div>
+</div>
+</section>
+<section id="propuesta">
+<div aria-hidden="true" class="shape-deco shape-c">
+<svg aria-hidden="true" focusable="false" id="Layer_1" version="1.1" viewbox="0 0 175.76 175.76" xmlns="http://www.w3.org/2000/svg">
+<!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+<path d="M65.94,175.26h109.32C175.26,78.74,97.02.5.5.5v109.32c36.14,0,65.44,29.3,65.44,65.44Z" fill="none" stroke="#000" stroke-miterlimit="10"></path>
+</svg>
+</div>
+<div class="wrap">
+<div class="manifesto-card">
+<h2>No se enseña una técnica. <strong>Se construye una metodología propia.</strong></h2>
+<div class="manifesto-copy">
+<p>El Laboratorio se centra en acompañar a cada participante a encontrar maneras sinceras y auténticas de materializar un proyecto, desde un abordaje conceptual y a la vez práctico.</p>
+<p>En las reuniones vamos a charlar sobre los distintos proyectos, debatir y dar devoluciones que sumen a su desarrollo, y también vamos a mirar juntos presentaciones y ejemplos de otros artistas que sirvan de inspiración. En la versión presencial, usamos el espacio de mi estudio para avanzar con experimentos y realizaciones, cada uno a su ritmo — mis herramientas están a disposición; los materiales que necesites los proveés vos.</p>
+<p class="manifesto-final"><strong>El año finaliza con una muestra colectiva donde exhibiremos los proyectos desarrollados, con entrada libre y gratuita al público general.</strong></p></div>
+</div>
+</div>
+</section>
+<section class="compact-section">
+<div aria-hidden="true" class="shape-deco shape-d">
+<svg aria-hidden="true" focusable="false" id="Layer_1" version="1.1" viewbox="0 0 175.76 175.76" xmlns="http://www.w3.org/2000/svg">
+<!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+<path d="M65.94,175.26h109.32C175.26,78.74,97.02.5.5.5v109.32c36.14,0,65.44,29.3,65.44,65.44Z" fill="none" stroke="#000" stroke-miterlimit="10"></path>
+</svg>
+</div>
+<div class="wrap">
+<div class="section-head">
+<div>
+<div class="eyebrow section-label">Cómo trabajamos</div>
+<h2>Tres formas de avanzar, todas las semanas.</h2>
+</div>
+</div>
+<div class="cards">
+<article class="card">
+<div class="icon">↔</div>
+<h3>Charla y devolución</h3>
+<p>Ponemos en común el estado de cada proyecto. Debatimos entre todos y damos devoluciones pensadas para su desarrollo real, no para la corrección.</p>
+</article>
+<article class="card">
+<div class="icon">⌕</div>
+<h3>Referencias e inspiración</h3>
+<p>Vemos presentaciones y ejemplos de otros artistas que puedan aportar una idea, una pregunta o un empujón al trabajo de cada uno.</p>
+</article>
+<article class="card">
+<div class="icon">◇</div>
+<h3>Estudio y experimentación</h3>
+<p>En la modalidad presencial, usamos mi estudio para probar, fabricar y equivocarse. Las herramientas están disponibles; los materiales los traés vos.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="compact-section">
+<div class="wrap">
+<div class="eyebrow section-label">Formato y cupos</div>
+<div class="schedule">
+<div class="slot blue">
+<strong>Martes</strong>
+<div>18 a 21 hs · Presencial, Villa Crespo</div>
+<small>2 cupos disponibles</small>
+</div>
+<div class="slot ink">
+<strong>Jueves</strong>
+<div>18 a 21 hs · Presencial, Villa Crespo</div>
+<small>1 cupo disponible</small>
+</div>
+<div class="slot pink">
+<strong>Mentoría 1:1</strong>
+<div>Individual · 1 hora semanal</div>
+<small>Consultar disponibilidad</small>
+</div>
+</div>
+</div>
+</section>
+<section class="postulacion-section" id="postulacion">
+<div class="wrap">
+<div class="info-panel">
+<div class="info-col">
+<h3>El compromiso</h3>
+<div class="commit-line"><b>2hs</b><span>Dedicación semanal sugerida para tus investigaciones entre encuentro y encuentro.</span></div>
+<div class="commit-line"><b>1</b><span>Proyecto físico como mínimo: maqueta, experimento u obra final.</span></div>
+</div>
+<div class="info-col">
+<h3>Inversión</h3>
+<div class="price">$130.000 <span>/ mes</span></div>
+<ul>
+<li>Pago mensual por adelantado.</li>
+<li>El primer mes confirma el cupo.</li>
+<li>Aviso con 15 días de antelación para dejar el laboratorio.</li>
+</ul>
+</div>
+<div class="info-col">
+<h3>Postulación</h3>
+<p>Contame quién sos y por qué querés hacer este laboratorio.</p>
+<p>Selecciono un grupo de entre 5 y 10 personas buscando heterogeneidad de perfiles.</p>
+<a class="btn" href="#">Completar postulación →</a>
+</div>
+</div>
+</div>
+</section>
+<section class="about">
+<div aria-hidden="true" class="shape-deco shape-e">
+<svg aria-hidden="true" focusable="false" id="Layer_1" version="1.1" viewbox="0 0 175.76 175.76" xmlns="http://www.w3.org/2000/svg">
+<!-- Generator: Adobe Illustrator 30.6.0, SVG Export Plug-In . SVG Version: 2.1.4 Build 109)  -->
+<path d="M65.94,175.26h109.32C175.26,78.74,97.02.5.5.5v109.32c36.14,0,65.44,29.3,65.44,65.44Z" fill="none" stroke="#000" stroke-miterlimit="10"></path>
+</svg>
+</div>
+<div class="wrap">
+<div class="about-grid">
+<div class="about-photo">
+<img alt="Paul Sende en su taller, rodeado de obras, herramientas y materiales" src="assets/paul_sende_taller.jpg"/>
+</div>
+<div class="about-copy">
+<div class="eyebrow section-label">Sobre mí</div>
+<h2>Paul Sende</h2>
+<p>Soy Paul Sende, artista visual nacido en Buenos Aires, Argentina. Mi obra busca establecer vínculos entre el mundo analógico y el digital, utilizando diferentes técnicas y herramientas en los campos de la abstracción y la geometría, con base en la percepción. Mis composiciones se materializan en instalaciones lumínicas, esculturas, móviles, impresiones, objetos, pintura, entre otros.</p>
+<p>Soy licenciado en Artes multimediales (Universidad Nacional del Arte - UNA). Expuse en Museo Malba, Art Basel Miami, Tuleste Factory NYC, Centro Cultural Recoleta, Hipódromo de Palermo, Pinta Parc, Betahaus Berlín, Galería Pabellón 4, Chien Noir, ArteBa, Festival Ciudad Emergente, MAPA feria, entre otros.</p>
+<a class="btn mobile-end-cta" href="#postulacion">Quiero postularme →</a></div>
+</div>
+</div>
+</section>
+</main>
+<a aria-label="Ir a la postulación" class="mobile-cta" href="#postulacion">Postularme al laboratorio →</a><footer class="footer">
+<div class="wrap">
+<div>
+<div class="eyebrow">LAB MUNDOS MATERIALES</div>
+<p>Laboratorio de desarrollo de proyectos de arte y diseño</p>
+</div>
+<div>
+<p>Paul Sende · Buenos Aires, Argentina</p>
+<p><a href="https://www.instagram.com/paulsende" rel="noopener noreferrer" target="_blank">Instagram · @paulsende</a></p>
+</div>
+</div>
+</footer>
+<script>
+(() => {
+  const shapes = [...document.querySelectorAll('.shape-deco')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!shapes.length || reduceMotion) return;
+
+  let ticking = false;
+
+  const updateParallax = () => {
+    const viewportCenter = window.innerHeight / 2;
+
+    shapes.forEach((shape) => {
+      const rect = shape.parentElement.getBoundingClientRect();
+      const sectionCenter = rect.top + rect.height / 2;
+      const distance = sectionCenter - viewportCenter;
+      const speed = parseFloat(getComputedStyle(shape).getPropertyValue('--parallax-speed')) || 0.08;
+      const y = Math.max(-42, Math.min(42, distance * speed * -1));
+      const rotate = getComputedStyle(shape).getPropertyValue('--shape-rotate').trim() || '0deg';
+      shape.style.transform = `translate3d(0, ${y}px, 0) rotate(${rotate})`;
+    });
+
+    ticking = false;
+  };
+
+  const requestUpdate = () => {
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  };
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate);
+  updateParallax();
+})();
+</script>
+</body>
+</html>
