@@ -790,6 +790,142 @@ section{padding:52px 0}
     font-size:.59rem;
   }
 }
+
+
+.guest-artists{
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:22px;
+  align-items:start;
+  margin-top:18px;
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--pink-soft);
+}
+.guest-artists-icon{
+  width:64px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:var(--pink);
+  color:var(--ink);
+  font-size:1.5rem;
+}
+.guest-artists .eyebrow{
+  margin-bottom:7px;
+}
+.guest-artists h3{
+  margin:0 0 8px;
+  font-size:1.35rem;
+}
+.guest-artists p{
+  margin:0;
+  max-width:68ch;
+  line-height:1.55;
+}
+
+@media(max-width:600px){
+  .guest-artists{
+    grid-template-columns:1fr;
+    gap:14px;
+    margin-top:10px;
+    padding:20px 19px;
+    border-radius:15px;
+  }
+  .guest-artists-icon{
+    width:42px;
+    height:42px;
+    font-size:1.1rem;
+  }
+  .guest-artists h3{
+    font-size:1.25rem;
+  }
+  .guest-artists p{
+    font-size:.96rem;
+    line-height:1.48;
+  }
+}
+
+.schedule .slot-sub{
+  margin-top:6px;
+  margin-bottom:3px;
+  font-size:.9rem;
+  opacity:.75;
+}
+
+
+.schedule .slot{
+  min-height:205px;
+}
+.schedule .slot-sub{
+  margin-top:8px;
+  font-size:.92rem;
+  opacity:.76;
+}
+.schedule .slot-time{
+  margin-top:14px;
+  font-size:1.12rem;
+  font-weight:600;
+}
+.schedule .slot-place{
+  margin-top:5px;
+  font-size:.98rem;
+  opacity:.82;
+}
+@media(max-width:600px){
+  .schedule .slot{
+    min-height:190px;
+  }
+  .schedule .slot-time{
+    font-size:1.05rem;
+  }
+  .schedule .slot-place{
+    font-size:.92rem;
+  }
+}
+
+.schedule .slot strong{letter-spacing:-.01em;line-height:1.15;font-size:1.42rem;text-transform:none;}
+.schedule .slot-sub{margin-top:10px;margin-bottom:10px;line-height:1.35;}
+.schedule .slot-time{margin-top:0;line-height:1.25;}
+.schedule .slot-place{margin-top:8px;line-height:1.3;}
+.schedule .slot small{display:inline-flex;margin-top:16px;}
+
+
+.icon svg{
+  width:23px;
+  height:23px;
+  display:block;
+  flex:none;
+}
+@media(max-width:600px){
+  .icon svg{
+    width:21px;
+    height:21px;
+  }
+}
+
+
+.commit-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.commit-icon svg{
+  width:30px;
+  height:30px;
+  display:block;
+  flex:none;
+}
+@media(max-width:600px){
+  .commit-icon svg{
+    width:27px;
+    height:27px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -825,7 +961,7 @@ section{padding:52px 0}
 <span class="pill"><span class="dot"></span>Una vez por semana</span>
 </div>
 <div class="actions">
-<a class="btn" href="#postulacion">Quiero postularme →</a>
+<a class="btn" href="https://forms.gle/2fnHNgWVWwPYB9CK9" target="_blank" rel="noopener">Quiero postularme →</a>
 <a class="btn secondary" href="#propuesta">Ver la propuesta</a>
 </div>
 </div>
@@ -867,37 +1003,43 @@ section{padding:52px 0}
 </div>
 <div class="cards">
 <article class="card">
-<div class="icon">↔</div>
-<h3>Charla y devolución</h3>
-<p>Ponemos en común el estado de cada proyecto. Debatimos entre todos y damos devoluciones pensadas para su desarrollo real, no para la corrección.</p>
-</article>
-<article class="card">
-<div class="icon">⌕</div>
-<h3>Referencias e inspiración</h3>
-<p>Vemos presentaciones y ejemplos de otros artistas que puedan aportar una idea, una pregunta o un empujón al trabajo de cada uno.</p>
-</article>
-<article class="card">
-<div class="icon">◇</div>
-<h3>Estudio y experimentación</h3>
-<p>En la modalidad presencial, usamos mi estudio para probar, fabricar y equivocarse. Las herramientas están disponibles; los materiales los traés vos.</p>
-</article>
+<div class="icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M4 8h16M4 8l3-3M4 8l3 3M20 16H4M20 16l-3-3M20 16l-3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
 </div>
+<h3>Charla y devolución</h3>
+<p>Ponemos en común el estado de cada proyecto. Debatimos entre todos y damos devoluciones pensadas para su desarrollo.</p>
+</article>
+<article class="card">
+<div class="icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="10.5" cy="10.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M14.5 14.5L20 20M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+</div>
+<h3>Referencias e inspiración</h3>
+<p>Vemos y analizamos la obra de otros artistas que puedan aportar una idea o una pregunta al trabajo de cada uno.</p>
+</article>
+<article class="card">
+<div class="icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12 3.5L20.5 12 12 20.5 3.5 12 12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="12" cy="12" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+</svg>
+</div>
+<h3>Estudio y experimentación</h3>
+<p>En la modalidad presencial, usamos mi estudio para experimentar con distintas técnicas y disciplinas. Las herramientas están disponibles; los materiales los traés vos.</p>
+</article>
+</div><div class="guest-artists"><div class="guest-artists-icon">✦</div><div class="guest-artists-copy"><div class="eyebrow">Una mirada externa</div><h3>Artistas invitados</h3><p>Cada dos meses recibiremos a un artista invitado para que nos cuente cómo llegó a realizar las obras que hace, comparta su proceso y después se quede conversando sobre los proyectos de los integrantes del LAB, aportando una mirada externa.</p></div></div>
 </div>
 </section>
 <section class="compact-section">
 <div class="wrap">
 <div class="eyebrow section-label">Formato y cupos</div>
 <div class="schedule">
-<div class="slot blue">
-<strong>Martes</strong>
-<div>18 a 21 hs · Presencial, Villa Crespo</div>
-<small>2 cupos disponibles</small>
-</div>
-<div class="slot ink">
-<strong>Jueves</strong>
-<div>18 a 21 hs · Presencial, Villa Crespo</div>
-<small>1 cupo disponible</small>
-</div>
+<div class="slot blue"><strong>Grupo Martes</strong><div class="slot-sub">Un encuentro semanal</div><div class="slot-time">Martes · 18 a 21 hs</div><div class="slot-place">Presencial · Villa Crespo</div><small>2 cupos disponibles</small></div>
+<div class="slot ink"><strong>Grupo Jueves</strong><div class="slot-sub">Un encuentro semanal</div><div class="slot-time">Jueves · 18 a 21 hs</div><div class="slot-place">Presencial · Villa Crespo</div><small>1 cupo disponible</small></div>
 <div class="slot pink">
 <strong>Mentoría 1:1</strong>
 <div>Individual · 1 hora semanal</div>
@@ -912,15 +1054,22 @@ section{padding:52px 0}
 <div class="info-col">
 <h3>El compromiso</h3>
 <div class="commit-line"><b>2hs</b><span>Dedicación semanal sugerida para tus investigaciones entre encuentro y encuentro.</span></div>
-<div class="commit-line"><b>1</b><span>Proyecto físico como mínimo: maqueta, experimento u obra final.</span></div>
+<div class="commit-line">
+<b class="commit-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M5.5 5.5h13a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H11l-4.5 3v-3H5.5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 10.75h8M8 13.75h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
+</b>
+<span>Grupo de WhatsApp donde compartimos referencias, muestras, proveedores, convocatorias, procesos y datos útiles entre todos los integrantes.</span>
+</div>
 </div>
 <div class="info-col">
-<h3>Inversión</h3>
+<h3>Cuota mensual</h3>
 <div class="price">$130.000 <span>/ mes</span></div>
 <ul>
 <li>Pago mensual por adelantado.</li>
-<li>El primer mes confirma el cupo.</li>
-<li>Aviso con 15 días de antelación para dejar el laboratorio.</li>
+<li>Se abona del 1 al 7 de cada mes.</li>
 </ul>
 </div>
 <div class="info-col">
@@ -949,7 +1098,7 @@ section{padding:52px 0}
 <h2>Paul Sende</h2>
 <p>Soy Paul Sende, artista visual nacido en Buenos Aires, Argentina. Mi obra busca establecer vínculos entre el mundo analógico y el digital, utilizando diferentes técnicas y herramientas en los campos de la abstracción y la geometría, con base en la percepción. Mis composiciones se materializan en instalaciones lumínicas, esculturas, móviles, impresiones, objetos, pintura, entre otros.</p>
 <p>Soy licenciado en Artes multimediales (Universidad Nacional del Arte - UNA). Expuse en Museo Malba, Art Basel Miami, Tuleste Factory NYC, Centro Cultural Recoleta, Hipódromo de Palermo, Pinta Parc, Betahaus Berlín, Galería Pabellón 4, Chien Noir, ArteBa, Festival Ciudad Emergente, MAPA feria, entre otros.</p>
-<a class="btn mobile-end-cta" href="#postulacion">Quiero postularme →</a></div>
+<a class="btn mobile-end-cta" href="https://forms.gle/2fnHNgWVWwPYB9CK9" target="_blank" rel="noopener">Quiero postularme →</a></div>
 </div>
 </div>
 </section>
